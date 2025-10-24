@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package luas;
+
+// Definisi service gRPC
+service LuasService {
+  rpc HitungPersegi (PersegiRequest) returns (LuasResponse);
+  rpc HitungPersegiPanjang (PersegiPanjangRequest) returns (LuasResponse);
+  rpc HitungSegitiga (SegitigaRequest) returns (LuasResponse);
+  rpc HitungLingkaran (LingkaranRequest) returns (LuasResponse);
+}
+
+// Request untuk tiap bangun datar
+message PersegiRequest {
+  double sisi = 1;
+}
+
+message PersegiPanjangRequest {
+  double panjang = 1;
+  double lebar = 2;
+}
+
+message SegitigaRequest {
+  double alas = 1;
+  double tinggi = 2;
+}
+
+message LingkaranRequest {
+  double jari_jari = 1;
+}
+
+// Response umum
+message LuasResponse {
+  double luas = 1;
+}

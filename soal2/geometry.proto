@@ -1,0 +1,16 @@
+syntax = "proto3";
+
+package geometry;
+
+service GeometryService {
+  rpc CalculateArea (GeometryRequest) returns (GeometryResponse);
+}
+
+message GeometryRequest {
+  string shape = 1;
+  map<string, double> dimensions = 2;
+}
+
+message GeometryResponse {
+  double area = 1;
+}

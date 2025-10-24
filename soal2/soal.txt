@@ -1,0 +1,44 @@
+buat server api sederhana pakai expres.js yang memiliki 
+1 outpoint yaitu/geometry menerima request body yang schemanya :
+server api ketika dijalankan akan membuat 4 worker, masing masing 
+worker mengerjakan perhitungan luas bangun datar dengan
+mengguakan fungsi dari server grpc yang sudah dibuat
+
+POST /geometry
+Content-Type: application/json
+
+{
+  "shape": "circle",
+  "dimensions": {
+    "radius": 5
+  }
+} 
+
+
+URL: http://localhost:3000/geometry
+Header: Content-Type: application/json
+Body:
+{
+  "shape": "circle",
+  "dimensions": {
+    "radius": 5
+  }
+}
+
+
+
+{
+  "shape": "triangle",
+  "dimensions": {
+    "base": 6,
+    "height": 2
+  }
+}
+
+{
+  "shape": "rectangle",
+  "dimensions": {
+    "length": 4,
+    "width": 3
+  }
+}
